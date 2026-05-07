@@ -1,6 +1,6 @@
 const express = require("express");
-const Application = require("../models/Application");
-const Job = require("../models/Job");
+const Application = require("../models/application");
+const Job = require("../models/job");
 const upload = require("../middleware/upload");
 
 const router = express.Router();

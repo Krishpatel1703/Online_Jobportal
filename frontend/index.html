@@ -12,17 +12,29 @@
 
 <script>
 async function getJobs() {
-    const res = await fetch("http://localhost:5000/api/jobs");
-    const data = await res.json();
+    const list = document.getElementById("jobs");
+    list.innerHTML = "<li>Loading jobs...</li>";
 
-    let list = document.getElementById("jobs");
-    list.innerHTML = "";
+    try {
+        const res = await fetch("http://localhost:5000/api/jobs");
+        const data = await res.json();
+        const jobs = data.jobs || [];
 
-    data.forEach(job => {
-        let li = document.createElement("li");
-        li.innerText = job.title;
-        list.appendChild(li);
-    });
+        list.innerHTML = "";
+
+        if (jobs.length === 0) {
+            list.innerHTML = "<li>No jobs found.</li>";
+            return;
+        }
+
+        jobs.forEach(job => {
+            const li = document.createElement("li");
+            li.innerText = `${job.title || "Untitled job"} - ${job.company || "Company not listed"}`;
+            list.appendChild(li);
+        });
+    } catch (error) {
+        list.innerHTML = "<li>Unable to load jobs. Make sure the backend is running on port 5000.</li>";
+    }
 }
 </script>
 

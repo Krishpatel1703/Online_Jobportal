@@ -1,10 +1,19 @@
 const express = require("express");
-const Job = require("../models/Job");
+const Job = require("../models/job");
 
 const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
+    const { title, company, location } = req.body;
+
+    if (!title || !company || !location) {
+      return res.status(400).json({
+        success: false,
+        message: "Title, company, and location are required"
+      });
+    }
+
     const job = await Job.create(req.body);
 
     res.status(201).json({
