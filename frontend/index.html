@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Portal</title>
+</head>
+<body>
+
+<h1>Jobs List</h1>
+<button onclick="getJobs()">Load Jobs</button>
+
+<ul id="jobs"></ul>
+
+<script>
+async function getJobs() {
+    const res = await fetch("http://localhost:5000/api/jobs");
+    const data = await res.json();
+
+    let list = document.getElementById("jobs");
+    list.innerHTML = "";
+
+    data.forEach(job => {
+        let li = document.createElement("li");
+        li.innerText = job.title;
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
